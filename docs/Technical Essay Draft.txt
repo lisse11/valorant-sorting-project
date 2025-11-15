@@ -1,0 +1,71 @@
+Optimizing Valorant’s End-Game Scoreboard: Why Simple Algorithms Win for Gaming Data
+Liiban Isse
+TCSS 341 – Discrete Scructure
+November 14, 2025
+
+1.	Introduction
+Sorting is one of the most fundamental operations in computer science, but choosing the right algorithm for a specific application requires understanding both the practical performance and theoretical complexity. This project will look into which sorting algorithm performs best for Valorant’s end-game scoreboard, were 10 players must be sorted by their “Average Combat Score” (ACS) for display.
+The Problem
+At the end of every Valorant match, the game displays a final scoreboard ranking all players by their combat performance. Given an unsorted list of 10 player scores, the system is going to arrange them in descending order for display.
+Input: Unsorted list of 10 players with ACS scores
+Output: Players sorted by ACS in descending order
+Constraint: Must be fast enough for instant display
+Real-World Context
+Valorant is a competitive first-person shooter where players are often very deeply care about their rank on the scoreboard. In a typical match, the final scores ranges from 100 to 300 ACS, with competitive matches showing a characteristic pattern: top-performing players have a pretty close score margins (e.g., 245, 229, 220, 214), while lower-performing players are more spread out. This “nearly-sorted” pattern occurs because skilled players consistently perform well, creating that natural clustering at the top of the leaderboard.
+Research Question 
+	Which sorting algorithm is most efficient for Valorant’s end-game scoreboard, given the small dataset size (10 platers) and nearly-sorted data patterns typical of competitive matches?
+	Based on the algorithm definitions and this project, Insertion Sort will outperform more complex algorithms like Merge Sort because:
+1.	The dataset is small (only 10 elements)
+2.	Competitive match data is often nearly-sorted
+3.	Insertion Sort has O(n) best-case performance on nearly-sorted data
+4.	No memory overhead unlike Merge Sort
+
+2.	Algorithms Implemented
+I implemented four classic sorting algorithms in Python to compare their performance on Valorant scoreboard data.
+2.1	Bubble Sort
+Bubble Sort repeatedly compares adjacent elements and swaps them if they are in the wrong order, continuing until no swaps are needed.
+Time Complexity: O(n^2) worst and average case, O(n) best case
+Space Complexity: O(1)
+Characteristics: Simple to implement but inefficient due to many redundant comparisons and swaps.
+2.2	Selection Sort
+Selection Sort finds the maximum element in the unsorted portion and moves it to the front, repeating until the entire list is sorted.
+Time Complexity: O(n^2) in all cases
+Space Complexity: O(1)
+Characteristics: Minimizes the number of swaps compared to Bubble Sort but still requires many comparisons. 
+2.3	Insertion Sort
+Insertion Sort builds the sorted list one element at a time by inserting each new element into its correct position within the already-sorted portion.
+Time Complexity: O(n^2) worst case, O(n) best care
+Space Complexity: O(1)
+Characteristics: Adaptive algorithm that performs well on nearly-sorted data. This makes it good for scenearios where data has natural ordering.
+2.4	Merge Sort
+Merge Sort uses a divide-and conquer approach, recursively splitting the list into halves and merging the sorted sublists.
+Time Complexity: O(n log n) in all cases
+Space Complexity: O(n)
+Characeristics: Guaranteed O(n log n)performance regardless of input, but requires additional memory for merging.
+3.	Experimental Design
+
+3.1	Test Scenarios
+I tested each algorithm on thre different match scenarios that represent realistics Valorant data patterns:
+Scenario 1: Competitive Match (Nearly-Sorted Data)
+This scenario demonstrates a close match were top players (210-250 ACS) are close, middle players (180-210 ACS) are moderately spread, and bottom players (120-180 ACS) are more dispersed. This represent the most common competitive match pattern.
+Scenario 2: Stomped Match (Team-Seperated Data)
+Simulates a one-sided match with clear team speration: winning team (220-280 ACS) and losing team (100-160 ACS). This test how algoritms handle data with two distinct sets.
+Scenario 3: Real Valorant Match Data
+Uses actual scoreboard data from competitive match (LTS vs RV), with scores: 245, 229, 220, 215, 203, 202, 198, 189, 187, 148. This validates results against real-world data.
+3.2	Methodology
+For each scenario, I:
+1.	Generated or loaded the etst data( 10 players with ACS scores)
+2.	Shuffled the data to ensure it was unsorted
+3.	Ran each sorting algorithm on the same dataset
+4.	Measured execution time in microseconds using Python’s time.perf_counter()
+5.	Repeated each test to ensure consistent result
+3.3	Implementaion Details
+All algorithms were implemented in Python 3. I used matplotlib to visualize the results and compare algorithm performance scnearios.
+
+4.	Results
+ 
+Figure 1: Comparision of sorting algorithm performance across three Valorant match scenarios
+4.1	Competitive Match (Nearly-Sorted)
+•	Insertion sort: 5.9 microseconds (FASTEST)
+•	Selection Sort: 6.4 microseconds
+•	Bubble
